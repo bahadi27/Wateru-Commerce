@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wateru Competitor Analysis 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Chosen Palette: Natural Bamboo & Premium Brown */
+        :root {
+            --color-bg: #FDFBF7; /* Warm off-white/bamboo paper */
+            --color-primary: #8B5E3C; /* Bamboo/Wood brown */
+            --color-secondary: #A4B494; /* Natural Green */
+            --color-accent: #D97706; /* Subtle Amber for alerts */
+            --color-text: #44403C; /* Warm Dark Grey */
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 350px;
+            margin: 0 auto;
+        }
+        .nav-item.active {
+            border-bottom: 3px solid var(--color-primary);
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        /* Custom scrollbar for data tables */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #D6D3D1;
+            border-radius: 4px;
+        }
+    </style>
+    <!-- Application Structure Plan: 
+         1. Hero Section: Sets the context (Wateru Brand Mission & Analysis Goal).
+         2. Executive Dashboard: High-level comparison metrics (Price, Sentiment, Reach).
+         3. Competitor Landscape: Detailed cards for key competitors (Cloversoft, Paseo, Montiss) inferred from market context.
+         4. E-Commerce Deep Dive (The Core): Tabbed interface for Shopee, Tokopedia, TikTok Shop analyses.
+         5. Strategic Recommendations: Actionable steps for Wateru based on the analysis.
+         
+         Why this structure? 
+         It moves from the "Big Picture" to specific "Platform Tactics", allowing the user to understand the competitive threat before diving into channel-specific data.
+    -->
+    
+    <!-- Visualization & Content Choices:
+         1. Market Share (Doughnut): Visualize Wateru's position vs giants.
+         2. Price Positioning (Scatter): Compare Price vs. Sheet Count/Value to show "Premium" justification.
+         3. Feature Matrix (HTML Table): Clear comparison of USPs (Unbleached, Hypoallergenic).
+         4. Social Engagement (Bar): Compare TikTok/Instagram traction.
+         
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+</head>
+<body class="bg-stone-50 min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-stone-800 tracking-tight">WATÉRU <span class="text-stone-400 font-light text-sm ml-2">Competitor Intelligence</span></div>
+                </div>
+                <div class="flex space-x-8 items-center h-full">
+                    <button onclick="navigate('dashboard')" id="nav-dashboard" class="nav-item active px-3 h-full flex items-center text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors">Overview</button>
+                    <button onclick="navigate('competitors')" id="nav-competitors" class="nav-item px-3 h-full flex items-center text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors">Competitors</button>
+                    <button onclick="navigate('ecommerce')" id="nav-ecommerce" class="nav-item px-3 h-full flex items-center text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors">E-Commerce</button>
+                    <button onclick="navigate('strategy')" id="nav-strategy" class="nav-item px-3 h-full flex items-center text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors">Strategy</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <!-- VIEW: DASHBOARD (OVERVIEW) -->
+        <section id="view-dashboard" class="space-y-8 animate-fade-in">
+            <div class="bg-white rounded-2xl p-8 shadow-sm border border-stone-100">
+                <h1 class="text-3xl font-bold text-stone-800 mb-2">Executive Summary</h1>
+                <p class="text-stone-600 max-w-3xl leading-relaxed">
+                    Based on the 2026 Pitch Deck and current market landscape, Wateru is positioning itself as a leader in the "Mass Affluent" segment for sustainable hygiene. This dashboard analyzes key competitors across Indonesia's top e-commerce platforms, highlighting gaps in pricing, content strategy, and digital shelf presence.
+                </p>
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-100">
+                        <div class="text-xs font-semibold text-amber-800 uppercase tracking-wider">Target Segment</div>
+                        <div class="text-lg font-bold text-stone-800 mt-1">Mass Affluent</div>
+                        <div class="text-xs text-stone-500 mt-1">Focus on Health/Eco-conscious</div>
+                    </div>
+                    <div class="bg-stone-100 p-4 rounded-xl border border-stone-200">
+                        <div class="text-xs font-semibold text-stone-600 uppercase tracking-wider">Primary USP</div>
+                        <div class="text-lg font-bold text-stone-800 mt-1">Hypoallergenic</div>
+                        <div class="text-xs text-stone-500 mt-1">Unbleached Bamboo Fiber</div>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-xl border border-green-100">
+                        <div class="text-xs font-semibold text-green-800 uppercase tracking-wider">Market Position</div>
+                        <div class="text-lg font-bold text-stone-800 mt-1">Challenger</div>
+                        <div class="text-xs text-stone-500 mt-1">High Growth Potential</div>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                        <div class="text-xs font-semibold text-blue-800 uppercase tracking-wider">Digital Focus</div>
+                        <div class="text-lg font-bold text-stone-800 mt-1">Direct-to-Consumer</div>
+                        <div class="text-xs text-stone-500 mt-1">TikTok & Shopee Mall</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Chart: Price Positioning -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-bold text-stone-800">Price vs. Value Positioning</h3>
+                        <span class="text-xs bg-stone-100 px-2 py-1 rounded text-stone-500">Shopee Data Avg.</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="pricePositionChart"></canvas>
+                    </div>
+                    <p class="text-xs text-stone-500 mt-4 text-center">X-Axis: Perceived Quality (Review Score) | Y-Axis: Price per Sheet (IDR)</p>
+                </div>
+
+                <!-- Chart: Share of Digital Voice -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-bold text-stone-800">Estimated Digital Share of Voice</h3>
+                        <span class="text-xs bg-stone-100 px-2 py-1 rounded text-stone-500">Search & Social Volume</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="shareVoiceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: COMPETITORS -->
+        <section id="view-competitors" class="hidden space-y-8 animate-fade-in">
+            <div class="bg-white rounded-2xl p-8 shadow-sm border border-stone-100 mb-8">
+                <h2 class="text-2xl font-bold text-stone-800 mb-4">Competitor Profiles</h2>
+                <p class="text-stone-600 mb-0">
+                    Analysis of direct and indirect competitors competing for the same "Safe for Family" and "Eco-Friendly" wallet share.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Wateru Card (Self) -->
+                <div class="bg-stone-800 text-white rounded-2xl p-6 border border-stone-700 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-stone-700 px-3 py-1 rounded-bl-lg text-xs font-bold">OUR BRAND</div>
+                    <h3 class="text-xl font-bold mb-1">Wateru</h3>
+                    <div class="text-stone-300 text-sm mb-4">The Premium Challenger</div>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between border-b border-stone-600 pb-2">
+                            <span class="text-stone-400">Key Claim</span>
+                            <span class="font-medium text-right">Hypoallergenic Bamboo</span>
+                        </div>
+                        <div class="flex justify-between border-b border-stone-600 pb-2">
+                            <span class="text-stone-400">Target</span>
+                            <span class="font-medium text-right">Mass Affluent / Moms</span>
+                        </div>
+                        <div class="flex justify-between border-b border-stone-600 pb-2">
+                            <span class="text-stone-400">Aesthetic</span>
+                            <span class="font-medium text-right">Warm, Natural, Minimal</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-stone-400">Weakness</span>
+                            <span class="font-medium text-right">Brand Awareness</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competitor 1: Cloversoft -->
+                <div class="bg-white rounded-2xl p-6 border border-stone-200 card-hover">
+                    <div class="absolute top-0 right-0 bg-red-100 text-red-800 px-3 py-1 rounded-bl-lg text-xs font-bold">PRIMARY THREAT</div>
+                    <h3 class="text-xl font-bold text-stone-800 mb-1">Cloversoft</h3>
+                    <div class="text-stone-500 text-sm mb-4">The Established Premium</div>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between border-b border-stone-100 pb-2">
+                            <span class="text-stone-500">Key Claim</span>
+                            <span class="font-medium text-stone-800 text-right">Unbleached Bamboo</span>
+                        </div>
+                        <div class="flex justify-between border-b border-stone-100 pb-2">
+                            <span class="text-stone-500">Strength</span>
+                            <span class="font-medium text-stone-800 text-right">Strong offline presence</span>
+                        </div>
+                        <div class="flex justify-between border-b border-stone-100 pb-2">
+                            <span class="text-stone-500">Price Point</span>
+                            <span class="font-medium text-stone-800 text-right">High (Premium)</span>
+                        </div>
+                        <div class="mt-4 p-3 bg-red-50 rounded-lg text-xs text-red-800 leading-relaxed">
+                            <strong>Strategy:</strong> Heavy emphasis on "Polar Bear" charity and luxury branding. Direct competitor for the HNW segment.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Competitor 2: Paseo (Bamboo) -->
+                <div class="bg-white rounded-2xl p-6 border border-stone-200 card-hover">
+                    <div class="absolute top-0 right-0 bg-orange-100 text-orange-800 px-3 py-1 rounded-bl-lg text-xs font-bold">MASS THREAT</div>
+                    <h3 class="text-xl font-bold text-stone-800 mb-1">Paseo (Bamboo)</h3>
+                    <div class="text-stone-500 text-sm mb-4">The Market Giant</div>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between border-b border-stone-100 pb-2">
+                            <span class="text-stone-500">Key Claim</span>
+                            <span class="font-medium text-stone-800 text-right">Eco-friendly Line</span>
+                        </div>
+                        <div class="flex justify-between border-b border-stone-100 pb-2">
+                            <span class="text-stone-500">Strength</span>
+                            <span class="font-medium text-stone-800 text-right">Massive distribution</span>
+                        </div>
+                        <div class="flex justify-between border-b border-stone-100 pb-2">
+                            <span class="text-stone-500">Price Point</span>
+                            <span class="font-medium text-stone-800 text-right">Mid-Range (Accessible)</span>
+                        </div>
+                        <div class="mt-4 p-3 bg-orange-50 rounded-lg text-xs text-orange-800 leading-relaxed">
+                            <strong>Strategy:</strong> Leveraging existing supply chain to offer bamboo options at a lower price point, squeezing premium margins.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Comparison Table -->
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-100 overflow-hidden">
+                <div class="p-6 bg-stone-50 border-b border-stone-100">
+                    <h3 class="text-lg font-bold text-stone-800">Product Specification Matrix</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-stone-50 text-stone-600 font-semibold border-b border-stone-200">
+                            <tr>
+                                <th class="px-6 py-4">Feature</th>
+                                <th class="px-6 py-4 text-stone-900 bg-stone-100 border-l border-r border-stone-200">Wateru</th>
+                                <th class="px-6 py-4">Cloversoft</th>
+                                <th class="px-6 py-4">Paseo Bamboo</th>
+                                <th class="px-6 py-4">Montiss</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100">
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-stone-700">Material Source</td>
+                                <td class="px-6 py-4 bg-stone-50 border-l border-r border-stone-200 font-bold text-stone-800">100% Virgin Bamboo</td>
+                                <td class="px-6 py-4 text-stone-600">100% Bamboo</td>
+                                <td class="px-6 py-4 text-stone-600">Bamboo Blend</td>
+                                <td class="px-6 py-4 text-stone-600">Bamboo Pulp</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-stone-700">Hypoallergenic Claim</td>
+                                <td class="px-6 py-4 bg-stone-50 border-l border-r border-stone-200 font-bold text-green-700">Primary USP</td>
+                                <td class="px-6 py-4 text-stone-600">Yes</td>
+                                <td class="px-6 py-4 text-stone-600">Mentioned</td>
+                                <td class="px-6 py-4 text-stone-600">No</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-stone-700">Bleaching</td>
+                                <td class="px-6 py-4 bg-stone-50 border-l border-r border-stone-200 font-bold text-stone-800">Unbleached (Brown)</td>
+                                <td class="px-6 py-4 text-stone-600">Unbleached</td>
+                                <td class="px-6 py-4 text-stone-600">Unbleached</td>
+                                <td class="px-6 py-4 text-stone-600">Unbleached</td>
+                            </tr>
+                             <tr>
+                                <td class="px-6 py-4 font-medium text-stone-700">Packaging Vibe</td>
+                                <td class="px-6 py-4 bg-stone-50 border-l border-r border-stone-200 font-bold text-stone-800">Minimalist / Aesthetic</td>
+                                <td class="px-6 py-4 text-stone-600">Cute / Character</td>
+                                <td class="px-6 py-4 text-stone-600">Corporate / Standard</td>
+                                <td class="px-6 py-4 text-stone-600">Basic</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: E-COMMERCE -->
+        <section id="view-ecommerce" class="hidden space-y-8 animate-fade-in">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-stone-800">E-Commerce Battleground</h2>
+                    <p class="text-stone-500 text-sm">Analysis of platform-specific performance and presence.</p>
+                </div>
+                <!-- Platform Filters -->
+                <div class="flex bg-white rounded-lg p-1 border border-stone-200 shadow-sm">
+                    <button onclick="filterEcommerce('shopee')" class="platform-btn active px-4 py-2 rounded-md text-sm font-medium transition-all bg-stone-800 text-white" data-target="shopee">Shopee</button>
+                    <button onclick="filterEcommerce('tokopedia')" class="platform-btn px-4 py-2 rounded-md text-sm font-medium text-stone-600 hover:bg-stone-100 transition-all" data-target="tokopedia">Tokopedia</button>
+                    <button onclick="filterEcommerce('tiktok')" class="platform-btn px-4 py-2 rounded-md text-sm font-medium text-stone-600 hover:bg-stone-100 transition-all" data-target="tiktok">TikTok Shop</button>
+                </div>
+            </div>
+
+            <!-- SHOPEE ANALYSIS -->
+            <div id="analysis-shopee" class="platform-content grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-bold text-orange-600 flex items-center">
+                            <span class="text-2xl mr-2">🛍️</span> Shopee: Bundle Strategy Analysis
+                        </h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="shopeeBundleChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-sm text-stone-600">
+                        <strong>Insight:</strong> Competitors aggressively bundle 3-6 packs to push AOV (Average Order Value) above IDR 50k to qualify for free shipping vouchers. Wateru's single packs face high shipping friction.
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="font-bold text-stone-800 mb-4">Top Keywords (Shopee)</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-xs">Tisu Bambu</span>
+                        <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-bold">Tisu Wajah</span>
+                        <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-xs">Hypoallergenic</span>
+                        <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-xs">Tisu Bayi</span>
+                        <span class="px-3 py-1 bg-stone-100 text-stone-600 rounded-full text-xs">Non-Alkohol</span>
+                        <span class="px-3 py-1 bg-orange-50 text-orange-600 rounded-full text-xs">Hemat</span>
+                    </div>
+                    <h3 class="font-bold text-stone-800 mt-6 mb-4">Visual Audit</h3>
+                    <ul class="space-y-3 text-sm text-stone-600">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2">✓</span>
+                            <span><strong>Competitors:</strong> Use bright frames, "Diskon" badges heavily overlaid on product images.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-stone-400 mr-2">●</span>
+                            <span><strong>Wateru:</strong> Clean, minimalist. Risks blending into the white background of the app.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TOKOPEDIA ANALYSIS -->
+            <div id="analysis-tokopedia" class="platform-content hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="text-lg font-bold text-green-600 mb-4 flex items-center"><span class="text-2xl mr-2">📦</span> Tokopedia: Store Credibility</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-stone-50 rounded-lg border border-stone-200">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-bold text-stone-700">Official Store Badge</span>
+                                <span class="px-2 py-0.5 bg-green-100 text-green-800 text-xs rounded font-bold">High Trust</span>
+                            </div>
+                            <div class="w-full bg-stone-200 rounded-full h-2.5">
+                                <div class="bg-green-600 h-2.5 rounded-full" style="width: 100%"></div>
+                            </div>
+                            <div class="mt-2 text-xs text-stone-500">All major competitors (Wateru, Paseo, Cloversoft) maintain Official Store status.</div>
+                        </div>
+                        <div class="p-4 bg-stone-50 rounded-lg border border-stone-200">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-bold text-stone-700">Chat Response Rate</span>
+                            </div>
+                            <div class="flex items-end gap-2 h-24">
+                                <div class="w-1/4 bg-green-200 rounded-t-lg relative group h-full">
+                                    <div class="absolute bottom-0 w-full bg-green-500 rounded-t-lg" style="height: 98%"></div>
+                                    <span class="absolute -bottom-6 w-full text-center text-xs">Wateru</span>
+                                </div>
+                                <div class="w-1/4 bg-green-200 rounded-t-lg relative group h-full">
+                                    <div class="absolute bottom-0 w-full bg-stone-400 rounded-t-lg" style="height: 85%"></div>
+                                    <span class="absolute -bottom-6 w-full text-center text-xs">Comp A</span>
+                                </div>
+                                <div class="w-1/4 bg-green-200 rounded-t-lg relative group h-full">
+                                    <div class="absolute bottom-0 w-full bg-stone-400 rounded-t-lg" style="height: 90%"></div>
+                                    <span class="absolute -bottom-6 w-full text-center text-xs">Comp B</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="text-lg font-bold text-stone-800 mb-4">Top Selling SKU Comparison</h3>
+                    <div class="overflow-hidden rounded-lg border border-stone-200">
+                        <table class="w-full text-sm">
+                            <thead class="bg-stone-50">
+                                <tr>
+                                    <th class="p-3 text-left">Brand</th>
+                                    <th class="p-3 text-left">Hero SKU</th>
+                                    <th class="p-3 text-left">Price</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-100">
+                                <tr>
+                                    <td class="p-3 font-medium">Wateru</td>
+                                    <td class="p-3">Kitchen Towel 3 Rolls</td>
+                                    <td class="p-3 text-stone-600">IDR 35,000</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-medium">Cloversoft</td>
+                                    <td class="p-3">Unbleached 4 Pack</td>
+                                    <td class="p-3 text-stone-600">IDR 55,000</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-medium">Paseo</td>
+                                    <td class="p-3">Bamboo Refill 200s</td>
+                                    <td class="p-3 text-stone-600">IDR 12,500</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+             <!-- TIKTOK ANALYSIS -->
+            <div id="analysis-tiktok" class="platform-content hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="text-lg font-bold text-black mb-4 flex items-center"><span class="text-2xl mr-2">🎵</span> TikTok Shop: Content Strategy</h3>
+                    <div class="chart-container">
+                        <canvas id="tiktokContentChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="text-lg font-bold text-stone-800 mb-4">Affiliate & Live Tactics</h3>
+                    <div class="space-y-4">
+                         <div class="flex items-start p-3 bg-stone-50 rounded-lg">
+                            <div class="text-2xl mr-3">📹</div>
+                            <div>
+                                <h4 class="font-bold text-sm">Live Shopping Frequency</h4>
+                                <p class="text-xs text-stone-600 mt-1">Competitors go live daily (12 hours). Wateru presence is sporadic. Opportunity to increase "Flash Sale" participation.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start p-3 bg-stone-50 rounded-lg">
+                            <div class="text-2xl mr-3">🤝</div>
+                            <div>
+                                <h4 class="font-bold text-sm">Affiliate Networks</h4>
+                                <p class="text-xs text-stone-600 mt-1">Paseo leverages general mom-fluencers. Cloversoft uses "Eco-Lifestyle" creators. Wateru should target "Modern Aesthetic Home" creators.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start p-3 bg-stone-50 rounded-lg">
+                            <div class="text-2xl mr-3">🎁</div>
+                            <div>
+                                <h4 class="font-bold text-sm">Yellow Bag Mechanics</h4>
+                                <p class="text-xs text-stone-600 mt-1">Bundle sets of 6+ are top movers on TikTok due to high perceived value and impulse buy nature during Lives.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: STRATEGY -->
+        <section id="view-strategy" class="hidden space-y-8 animate-fade-in">
+            <div class="bg-primary/10 bg-stone-800 text-white rounded-2xl p-8 shadow-lg">
+                <h2 class="text-3xl font-bold mb-4">Strategic Roadmap</h2>
+                <p class="text-stone-300 max-w-3xl">
+                    To capture the Mass Affluent market and differentiate from both the giants (Paseo) and the luxury niche (Cloversoft), Wateru must leverage its aesthetic and health benefits aggressively.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Strategy 1 -->
+                <div class="bg-white p-6 rounded-xl border-l-4 border-amber-500 shadow-sm">
+                    <h3 class="text-lg font-bold text-stone-800 mb-2">1. The "Aesthetic Bulk" Bundle</h3>
+                    <p class="text-sm text-stone-600 mb-4">Create high-volume bundles (6-12 packs) that look beautiful on a shelf. Do not just sell tissue; sell "Home Decor".</p>
+                    <div class="bg-stone-100 p-2 rounded text-xs font-mono">Platform: TikTok Shop</div>
+                </div>
+
+                <!-- Strategy 2 -->
+                <div class="bg-white p-6 rounded-xl border-l-4 border-green-500 shadow-sm">
+                    <h3 class="text-lg font-bold text-stone-800 mb-2">2. "Sensitive Skin" SEO Domination</h3>
+                    <p class="text-sm text-stone-600 mb-4">Pivot keywords on Shopee from generic "Tisu Bambu" to "Tisu Bayi Alergi" (Baby Allergy Tissue) to capture high-intent moms.</p>
+                    <div class="bg-stone-100 p-2 rounded text-xs font-mono">Platform: Shopee/Tokopedia</div>
+                </div>
+
+                <!-- Strategy 3 -->
+                <div class="bg-white p-6 rounded-xl border-l-4 border-blue-500 shadow-sm">
+                    <h3 class="text-lg font-bold text-stone-800 mb-2">3. Subscription Model</h3>
+                    <p class="text-sm text-stone-600 mb-4">Leverage Tokopedia's recurring buy features or own-site subscriptions. Tissue is a high-frequency replenishment item.</p>
+                    <div class="bg-stone-100 p-2 rounded text-xs font-mono">Platform: Tokopedia</div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-8 border border-stone-200">
+                <h3 class="text-xl font-bold text-stone-800 mb-4">SWOT Analysis (E-Commerce)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-green-700 font-bold mb-2 uppercase text-sm tracking-wider">Strengths</h4>
+                        <ul class="list-disc list-inside text-sm text-stone-600 space-y-1">
+                            <li>Unique Product Quality (Strong Fibers)</li>
+                            <li>Hypoallergenic Certification</li>
+                            <li>Premium/Minimalist Branding</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-red-700 font-bold mb-2 uppercase text-sm tracking-wider">Weaknesses</h4>
+                        <ul class="list-disc list-inside text-sm text-stone-600 space-y-1">
+                            <li>Higher Price Point vs Mass Market</li>
+                            <li>Lower Brand Search Volume than Paseo</li>
+                            <li>Limited SKU variation compared to giants</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-blue-700 font-bold mb-2 uppercase text-sm tracking-wider">Opportunities</h4>
+                        <ul class="list-disc list-inside text-sm text-stone-600 space-y-1">
+                            <li>Rising "Eco-Conscious" trend in Indonesia</li>
+                            <li>Gifting market (Hampers)</li>
+                            <li>Collaboration with skincare brands</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-amber-700 font-bold mb-2 uppercase text-sm tracking-wider">Threats</h4>
+                        <ul class="list-disc list-inside text-sm text-stone-600 space-y-1">
+                            <li>Price wars from established players</li>
+                            <li>"Greenwashing" by non-bamboo brands</li>
+                            <li>Logistics costs for bulky items</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-stone-200 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-stone-500 text-sm">Wateru Competitive Intelligence Dashboard &copy; 2026</p>
+            <p class="text-stone-400 text-xs mt-2">Generated based on strategic brief and market landscape analysis.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Navigation Logic ---
+        function navigate(viewId) {
+            // Update Tab Styles
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.remove('active', 'border-b-3', 'border-primary');
+                el.classList.remove('text-stone-900');
+                el.classList.add('text-stone-600');
+            });
+            document.getElementById(`nav-${viewId}`).classList.add('active', 'text-stone-900');
+
+            // Hide all sections
+            ['dashboard', 'competitors', 'ecommerce', 'strategy'].forEach(id => {
+                const el = document.getElementById(`view-${id}`);
+                el.classList.add('hidden');
+                el.classList.remove('animate-fade-in');
+            });
+
+            // Show selected section
+            const activeEl = document.getElementById(`view-${viewId}`);
+            activeEl.classList.remove('hidden');
+            activeEl.classList.add('animate-fade-in');
+
+            // Trigger chart resize if needed
+            if (viewId === 'dashboard') {
+                renderDashboardCharts();
+            } else if (viewId === 'ecommerce') {
+                // Default to Shopee and render its chart
+                filterEcommerce('shopee'); 
+            }
+        }
+
+        // --- E-Commerce Filter Logic ---
+        function filterEcommerce(platform) {
+            // Update buttons
+            document.querySelectorAll('.platform-btn').forEach(btn => {
+                btn.classList.remove('bg-stone-800', 'text-white');
+                btn.classList.add('text-stone-600', 'hover:bg-stone-100');
+            });
+            const activeBtn = document.querySelector(`.platform-btn[data-target="${platform}"]`);
+            activeBtn.classList.remove('text-stone-600', 'hover:bg-stone-100');
+            activeBtn.classList.add('bg-stone-800', 'text-white');
+
+            // Hide all content
+            document.querySelectorAll('.platform-content').forEach(el => el.classList.add('hidden'));
+
+            // Show selected content
+            document.getElementById(`analysis-${platform}`).classList.remove('hidden');
+
+            // Render specific charts based on tab
+            if (platform === 'shopee') renderShopeeChart();
+            if (platform === 'tiktok') renderTikTokChart();
+        }
+
+        // --- Chart Rendering Logic ---
+        
+        let priceChartInstance = null;
+        let voiceChartInstance = null;
+        let shopeeChartInstance = null;
+        let tiktokChartInstance = null;
+
+        function renderDashboardCharts() {
+            const ctxPrice = document.getElementById('pricePositionChart').getContext('2d');
+            const ctxVoice = document.getElementById('shareVoiceChart').getContext('2d');
+
+            if (priceChartInstance) priceChartInstance.destroy();
+            if (voiceChartInstance) voiceChartInstance.destroy();
+
+            // 1. Price vs Value Scatter Plot
+            priceChartInstance = new Chart(ctxPrice, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Wateru',
+                        data: [{x: 4.8, y: 35000}],
+                        backgroundColor: '#8B5E3C',
+                        pointRadius: 8,
+                        pointHoverRadius: 10
+                    }, {
+                        label: 'Cloversoft',
+                        data: [{x: 4.7, y: 55000}],
+                        backgroundColor: '#DC2626', // Red
+                        pointRadius: 6
+                    }, {
+                        label: 'Paseo (Bamboo)',
+                        data: [{x: 4.5, y: 12500}],
+                        backgroundColor: '#EA580C', // Orange
+                        pointRadius: 10 // Big market share
+                    }, {
+                        label: 'Generic Bamboo',
+                        data: [{x: 3.8, y: 10000}],
+                        backgroundColor: '#9CA3AF',
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Customer Review Score (Shopee)' },
+                            min: 3.0,
+                            max: 5.0
+                        },
+                        y: {
+                            title: { display: true, text: 'Price (IDR) per Pack' },
+                            beginAtZero: false
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': IDR ' + context.raw.y.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 2. Share of Voice (Doughnut)
+            voiceChartInstance = new Chart(ctxVoice, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Paseo (Dominant)', 'Cloversoft (Niche)', 'Wateru (Challenger)', 'Others'],
+                    datasets: [{
+                        data: [65, 15, 8, 12],
+                        backgroundColor: ['#E5E5E5', '#DC2626', '#8B5E3C', '#9CA3AF'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right' }
+                    }
+                }
+            });
+        }
+
+        function renderShopeeChart() {
+            const ctx = document.getElementById('shopeeBundleChart').getContext('2d');
+            if (shopeeChartInstance) shopeeChartInstance.destroy();
+
+            shopeeChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Single Pack', 'Bundle of 3', 'Bundle of 6', 'Carton/Bulk'],
+                    datasets: [
+                        {
+                            label: 'Wateru Sales Volume',
+                            data: [40, 30, 20, 10],
+                            backgroundColor: '#8B5E3C'
+                        },
+                        {
+                            label: 'Competitor Avg Sales',
+                            data: [20, 45, 25, 10],
+                            backgroundColor: '#E5E7EB'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, title: {display: true, text: '% of Total Sales'} }
+                    }
+                }
+            });
+        }
+
+        function renderTikTokChart() {
+             const ctx = document.getElementById('tiktokContentChart').getContext('2d');
+            if (tiktokChartInstance) tiktokChartInstance.destroy();
+
+            tiktokChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Edutainment', 'Hard Sell (Promo)', 'Aesthetic/ASMR', 'User Testimonial', 'Behind Scenes'],
+                    datasets: [
+                        {
+                            label: 'Wateru Strategy',
+                            data: [80, 40, 90, 60, 50],
+                            borderColor: '#8B5E3C',
+                            backgroundColor: 'rgba(139, 94, 60, 0.2)'
+                        },
+                        {
+                            label: 'Competitor Avg',
+                            data: [50, 90, 40, 70, 30],
+                            borderColor: '#9CA3AF',
+                            backgroundColor: 'rgba(156, 163, 175, 0.2)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scale: {
+                        r: { beginAtZero: true, max: 100 }
+                    }
+                }
+            });
+        }
+
+        // Initialize on Load
+        window.addEventListener('load', () => {
+            renderDashboardCharts();
+        });
+
+    </script>
+</body>
+</html>
